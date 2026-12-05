@@ -1,0 +1,178 @@
+{
+    "version": "1.0.0",
+    "accessControlAllowOrigin": "*",
+    "tilesets": [
+        {
+            "id": "osm_261205",
+            "nameId": "osm",
+            "name": "OpenStreetMap",
+            "description": "The standard OpenStreetMap tiles.",
+            "attribution": "© OpenStreetMap contributors",
+            "attributionUrl": "https://www.openstreetmap.org/copyright",
+            "minZoom": 0,
+            "maxZoom": 19,
+            "cacheTimeS": 86400,
+            "cacheTimeSError": 60,
+            "fileExtension": "png",
+            "_mirrors": [
+                {
+                    "mirrorId": "osm-tile",
+                    "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                    "headers": {
+                        "User-Agent": "notammap-tile-relay/1.0 "
+                    }
+                }
+            ]
+        },
+        {
+            "id": "opentopomap_261205",
+            "nameId": "opentopomap",
+            "name": "OpenTopoMap",
+            "description": "Topographic map from OpenStreetMap and SRTM data.",
+            "attribution": "Map data: © OpenStreetMap contributors, SRTM | Map style: © OpenTopoMap (CC-BY-SA)",
+            "attributionUrl": "https://opentopomap.org/about",
+            "minZoom": 0,
+            "maxZoom": 17,
+            "cacheTimeS": 604800,
+            "cacheTimeSError": 60,
+            "fileExtension": "png",
+            "_tryMirrors": 2,
+            "_mirrors": [
+                {
+                    "mirrorId": "opentopomap-a",
+                    "url": "https://a.tile.opentopomap.org/{z}/{x}/{y}.png",
+                    "headers": {
+                        "User-Agent": "notammap-tile-relay/1.0 "
+                    }
+                },
+                {
+                    "mirrorId": "opentopomap-b",
+                    "url": "https://b.tile.opentopomap.org/{z}/{x}/{y}.png",
+                    "headers": {
+                        "User-Agent": "notammap-tile-relay/1.0 "
+                    }
+                },
+                {
+                    "mirrorId": "opentopomap-c",
+                    "url": "https://c.tile.opentopomap.org/{z}/{x}/{y}.png",
+                    "headers": {
+                        "User-Agent": "notammap-tile-relay/1.0 "
+                    }
+                }
+            ]
+        },
+        {
+            "id": "osm-hot_261205",
+            "nameId": "osm-hot",
+            "name": "Humanitarian OSM",
+            "description": "OpenStreetMap in the Humanitarian OpenStreetMap Team style, hosted by OpenStreetMap France.",
+            "attribution": "© OpenStreetMap contributors, tiles style by Humanitarian OpenStreetMap Team hosted by OpenStreetMap France",
+            "attributionUrl": "https://www.openstreetmap.org/copyright",
+            "minZoom": 0,
+            "maxZoom": 19,
+            "cacheTimeS": 86400,
+            "cacheTimeSError": 60,
+            "fileExtension": "png",
+            "_tryMirrors": 2,
+            "_mirrors": [
+                {
+                    "mirrorId": "osmfr-hot-a",
+                    "url": "https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
+                    "headers": {
+                        "User-Agent": "notammap-tile-relay/1.0 "
+                    }
+                },
+                {
+                    "mirrorId": "osmfr-hot-b",
+                    "url": "https://b.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
+                    "headers": {
+                        "User-Agent": "notammap-tile-relay/1.0 "
+                    }
+                }
+            ]
+        },
+        {
+            "id": "cyclosm_261205",
+            "nameId": "cyclosm",
+            "name": "CyclOSM",
+            "description": "Bicycle-oriented OpenStreetMap style.",
+            "attribution": "CyclOSM | Map data: © OpenStreetMap contributors",
+            "attributionUrl": "https://www.cyclosm.org",
+            "minZoom": 0,
+            "maxZoom": 20,
+            "cacheTimeS": 86400,
+            "cacheTimeSError": 60,
+            "fileExtension": "png",
+            "_tryMirrors": 2,
+            "_mirrors": [
+                {
+                    "mirrorId": "cyclosm-a",
+                    "url": "https://a.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png",
+                    "headers": {
+                        "User-Agent": "notammap-tile-relay/1.0 "
+                    }
+                },
+                {
+                    "mirrorId": "cyclosm-b",
+                    "url": "https://b.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png",
+                    "headers": {
+                        "User-Agent": "notammap-tile-relay/1.0 "
+                    }
+                },
+                {
+                    "mirrorId": "cyclosm-c",
+                    "url": "https://c.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png",
+                    "headers": {
+                        "User-Agent": "notammap-tile-relay/1.0 "
+                    }
+                }
+            ]
+        },
+        {
+            "id": "s2cloudless-2016_261205",
+            "nameId": "s2cloudless-2016",
+            "name": "Sentinel-2 cloudless 2016",
+            "description": "Cloud-free satellite mosaic (10 m) by EOX, from Copernicus Sentinel-2 data.",
+            "attribution": "Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017)",
+            "attributionUrl": "https://s2maps.eu",
+            "minZoom": 0,
+            "maxZoom": 14,
+            "cacheTimeS": 604800,
+            "cacheTimeSError": 60,
+            "fileExtension": "jpg",
+            "_mirrors": [
+                {
+                    "mirrorId": "eox",
+                    "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+                    "headers": {
+                        "User-Agent": "notammap-tile-relay/1.0 "
+                    }
+                }
+            ]
+        },
+        {
+            "id": "mapterhorn_261205",
+            "nameId": "mapterhorn",
+            "name": "Mapterhorn terrain",
+            "description": "Global elevation data (Terrarium encoding) for 3D terrain and hillshading.",
+            "attribution": "© Mapterhorn",
+            "attributionUrl": "https://mapterhorn.com/attribution",
+            "minZoom": 0,
+            "maxZoom": 14,
+            "cacheTimeS": 604800,
+            "cacheTimeSError": 60,
+            "fileExtension": "webp",
+            "tileType": "raster-dem-terrarium",
+            "tileSize": 512,
+            "_mirrors": [
+                {
+                    "mirrorId": "mapterhorn",
+                    "url": "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp",
+                    "headers": {
+                        "User-Agent": "notammap-tile-relay/1.0 "
+                    }
+                }
+            ]
+        }
+    ]
+}
