@@ -2,8 +2,7 @@ package com.github.bitfexl.notammap.notam.extraction.faa;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.github.bitfexl.notammap.notam.extraction.ExtractedNotamData;
-import com.github.bitfexl.notammap.notam.extraction.ExtractedNotamDataString;
+import com.github.bitfexl.notammap.notam.extraction.ExtractionResult;
 import com.github.bitfexl.notammap.notam.extraction.NOTAMClient;
 import io.quarkus.arc.Arc;
 import io.quarkus.arc.InstanceHandle;
@@ -31,9 +30,9 @@ public class FAANotamExtractor implements NOTAMClient {
     private final HttpClient httpClient = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.ALWAYS).build();
 
     @Override
-    public Uni<List<ExtractedNotamData>> queryADNotams(List<String> icaoIds) {
+    public Uni<List<ExtractionResult>> queryADNotams(List<String> icaoIds) {
         // TODO: update this class to use a reactive http client
-        return Uni.createFrom().item(queryNotams(icaoIds).stream().map(s -> (ExtractedNotamData) new ExtractedNotamDataString(s)).toList())
+        return Uni.createFrom().item(queryNotams(icaoIds).stream().map(s -> (ExtractionResult) new ExtractionResult.NOTAM.FAA(s)).toList())
                 .runSubscriptionOn(Infrastructure.getDefaultWorkerPool());
     }
 
@@ -43,9 +42,10 @@ public class FAANotamExtractor implements NOTAMClient {
     }
 
     @Override
-    public Uni<List<ExtractedNotamData>> queryFIRNotams(List<String> icaoIds) {
+    public Uni<List<ExtractionResult>> queryFIRNotams(List<String> icaoIds) {
         // TODO: update this class to use a reactive http client
-        return Uni.createFrom().item(queryNotams(icaoIds).stream().map(s -> (ExtractedNotamData) new ExtractedNotamDataString(s)).toList())
+        return Uni.createFrom().item(queryNotams(icaoIds).stream()
+                .map(s -> (ExtractionResult) new ExtractionResult.NOTAM.FAA(s)).toList())
                 .runSubscriptionOn(Infrastructure.getDefaultWorkerPool());
     }
 

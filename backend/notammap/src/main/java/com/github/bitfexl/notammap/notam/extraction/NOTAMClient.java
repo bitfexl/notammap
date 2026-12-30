@@ -13,7 +13,7 @@ public interface NOTAMClient {
      * @param icaoIds The icao ids of the aerodromes to query. The maximum number of ids must be specified by {@link #getMaxADQueryCount()}.
      * @return A list of extracted notams.
      */
-    Uni<List<ExtractedNotamData>> queryADNotams(List<String> icaoIds);
+    Uni<List<ExtractionResult>> queryADNotams(List<String> icaoIds);
 
     /**
      * The maximum number of notams supported by {@link #queryADNotams(List)}.
@@ -26,7 +26,7 @@ public interface NOTAMClient {
      * @param icaoIds The icao ids of the FIRs to query. The maximum number of ids must be specified by {@link #getMaxFIRQueryCount()}.
      * @return A list of extracted notams.
      */
-    Uni<List<ExtractedNotamData>> queryFIRNotams(List<String> icaoIds);
+    Uni<List<ExtractionResult>> queryFIRNotams(List<String> icaoIds);
 
     /**
      * The maximum number of notams supported by {@link #queryFIRNotams(List)}.

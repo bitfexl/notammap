@@ -1,6 +1,6 @@
 package com.github.bitfexl.notammap.event;
 
-import com.github.bitfexl.notammap.notam.extraction.ExtractedNotamData;
+import com.github.bitfexl.notammap.notam.extraction.ExtractionResult;
 import com.github.bitfexl.notammap.service.ExtractionService;
 
 import java.util.List;
@@ -16,6 +16,6 @@ public record RawNotamExtractedEvent(
         ExtractionService.NotamSource source,
         List<String> adIds,
         List<String> firIds,
-        List<ExtractedNotamData> notams
+        List<ExtractionResult> notams
 ) {
 }

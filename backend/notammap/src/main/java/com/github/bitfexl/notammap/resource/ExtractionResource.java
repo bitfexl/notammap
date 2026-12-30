@@ -1,5 +1,6 @@
 package com.github.bitfexl.notammap.resource;
 
+import com.github.bitfexl.notammap.notam.extraction.ExtractionResult;
 import com.github.bitfexl.notammap.service.ExtractionService;
 import com.github.bitfexl.notammap.service.NotamProcessingService;
 import jakarta.inject.Inject;
@@ -36,6 +37,6 @@ public class ExtractionResource {
         final String[] icaoIdArray = icaoIds.split(",");
 
         return extractionService.extractNotams(notamSource, List.of(icaoIdArray)).stream()
-                .map(notam -> notamProcessingService.recreateRawNotam(notamSource, notam)).toList();
+                .map(notam -> ((ExtractionResult.NOTAM) notam).getAsICAO()).toList();
     }
 }

@@ -1,5 +1,6 @@
 package com.github.bitfexl.notammap.notam.extraction.natsead;
 
+import com.github.bitfexl.notammap.notam.extraction.ExtractionResult;
 import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Action;
 import org.openqa.selenium.interactions.Actions;
@@ -14,6 +15,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Supplier;
+
+// TODO: nats is missing item A), reconstruct from heading
 
 public class NATSInteractor {
     public static class ExtractionFailedPartialResultException extends RuntimeException {
@@ -53,6 +56,9 @@ public class NATSInteractor {
         driver.manage().timeouts().implicitlyWait(defaultImplicitWaitDuration);
         driver.manage().window().setSize(new Dimension(1500, 1000));
         driver.get("https://nats-uk.ead-it.com/");
+
+        // run extend login script
+        ((JavascriptExecutor) driver).executeScript("setInterval(() => document.getElementById(\"userInfoForm:refreshSessionButton\").click(), 5 * 60 * 1000);");
     }
 
     public void login(String username, String password) {
@@ -255,48 +261,73 @@ public class NATSInteractor {
         waitLoading.until(ExpectedConditions.presenceOfElementLocated(By.id("mainForm:pibResultTab:pibResult")));
     }
 
-    public List<NATSNotam> extractADBriefingData() {
+    public List<ExtractionResult> extractADBriefingData() {
         final WebElement mainContainer = driver.findElement(By.id("mainForm:pibResultTab:pibResult"));
-        final List<WebElement> headings = mainContainer.findElements(By.className("subsection-heading"));
+        final List<WebElement> headings = mainContainer.findElements(By.cssSelector(".subsection-heading, .subsection-sectionheading"));
         final List<WebElement> tables = mainContainer.findElements(By.xpath(".//table[not(ancestor::table)]"));
 
         if (headings.size() != tables.size()) {
-            throw new IllegalStateException("Got " + headings.size() + " headings, but only " + tables.size() + " tables on the result page.");
+            throw new IllegalStateException("Got " + headings.size() + " headings, but " + tables.size() + " tables on the result page.");
         }
 
-        final List<NATSNotam> notams = new ArrayList<>();
+        final List<ExtractionResult> notams = new ArrayList<>();
+
+        String lastAirportHeading = null;
 
         for (int i = 0; i < headings.size(); i++) {
             final String heading = headings.get(i).getText();
 
-            for (final WebElement notamRecordRow : tables.get(i).findElements(By.xpath("./tbody/tr"))) {
-                final List<WebElement> parts = notamRecordRow.findElements(By.xpath("./td"));
-                final String notam = parts.get(0).getText();
-                if (notam.equals("NIL")) {
-                    // no notams for aerodrome
-                    continue;
+            if (headings.get(i).getAttribute("class").equals("subsection-sectionheading")) {
+                for (final WebElement notamRecordRow : tables.get(i).findElements(By.xpath("./tbody/tr"))) {
+                    final String raw = notamRecordRow.getText();
+                    if (heading.equals("SNOWTAM")) {
+                        notams.add(new ExtractionResult.SNOWTAM.NatsEad(raw, heading));
+                    }
                 }
-                final String notamId = parts.get(1).getText();
-                notams.add(new NATSNotam(NATSNotam.Type.AERODROME, notamId, notam, heading));
+            } else {
+                // at this point it is a regular heading (airport)
+                lastAirportHeading = heading;
+
+                for (final WebElement notamRecordRow : tables.get(i).findElements(By.xpath("./tbody/tr"))) {
+                    final List<WebElement> parts = notamRecordRow.findElements(By.xpath("./td"));
+                    final String notam = parts.get(0).getText();
+                    if (notam.equals("NIL")) {
+                        // no notams for aerodrome, continue breaks this loop as it is only one item
+                        continue;
+                    }
+                    final String notamId = parts.get(1).getText();
+                    notams.add(new ExtractionResult.NOTAM.NatsEad(notam, heading, notamId, ExtractionResult.NOTAM.Type.AERODROME));
+                }
             }
         }
 
         return notams;
     }
 
-    public List<NATSNotam> extractFIRBriefingData() {
+    public List<ExtractionResult> extractFIRBriefingData() {
         final WebElement mainContainer = driver.findElement(By.id("mainForm:pibResultTab:pibResult"));
-        final List<WebElement> tables = mainContainer.findElements(By.xpath(".//table[not(ancestor::table)]"));
+        final List<WebElement> tablesAndHeadings = mainContainer.findElements(By.cssSelector(".fullTableContainer, .section-heading"));
 
-        final List<NATSNotam> notams = new ArrayList<>();
+        final List<ExtractionResult> notams = new ArrayList<>();
 
-        for (WebElement table : tables) {
-            for (final WebElement notamRecordRow : table.findElements(By.xpath("./tbody/tr"))) {
+        String heading = null;
+
+        for (WebElement element : tablesAndHeadings) {
+            if (element.getAttribute("class").equals("section-heading")) {
+                heading = element.getText();
+                continue;
+            }
+
+            if (heading == null) {
+                throw new IllegalStateException("Expected a heading before the first result table.");
+            }
+
+            for (final WebElement notamRecordRow : element.findElements(By.xpath("./table/tbody/tr"))) {
                 final List<WebElement> parts = notamRecordRow.findElements(By.xpath("./td"));
                 final String notam = parts.get(0).getText();
                 // TODO: "NIL" check like in ad extraction?
                 final String notamId = parts.get(1).getText();
-                notams.add(new NATSNotam(NATSNotam.Type.FIR, notamId, notam, null));
+                notams.add(new ExtractionResult.NOTAM.NatsEad(notam, heading, notamId, ExtractionResult.NOTAM.Type.FIR));
             }
         }
 

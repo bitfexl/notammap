@@ -1,6 +1,6 @@
 package com.github.bitfexl.notammap.notam.extraction.natsead;
 
-import com.github.bitfexl.notammap.notam.extraction.ExtractedNotamData;
+import com.github.bitfexl.notammap.notam.extraction.ExtractionResult;
 import com.github.bitfexl.notammap.notam.extraction.NOTAMClient;
 import io.smallrye.mutiny.Uni;
 import org.openqa.selenium.WebDriver;
@@ -41,8 +41,8 @@ public class NATSExtractor implements NOTAMClient {
 
     @SuppressWarnings("unchecked")
     @Override
-    public Uni<List<ExtractedNotamData>> queryADNotams(List<String> icaoIds) {
-        return (Uni<List<ExtractedNotamData>>) (Object) extractNotamsForAerodromes(icaoIds);
+    public Uni<List<ExtractionResult>> queryADNotams(List<String> icaoIds) {
+        return (Uni<List<ExtractionResult>>) (Object) extractNotamsForAerodromes(icaoIds);
     }
 
     @Override
@@ -52,8 +52,8 @@ public class NATSExtractor implements NOTAMClient {
 
     @SuppressWarnings("unchecked")
     @Override
-    public Uni<List<ExtractedNotamData>> queryFIRNotams(List<String> icaoIds) {
-        return (Uni<List<ExtractedNotamData>>) (Object) extractNotamsForFIRs(icaoIds);
+    public Uni<List<ExtractionResult>> queryFIRNotams(List<String> icaoIds) {
+        return (Uni<List<ExtractionResult>>) (Object) extractNotamsForFIRs(icaoIds);
     }
 
     @Override
@@ -109,21 +109,21 @@ public class NATSExtractor implements NOTAMClient {
 
     // end notam client serach api
 
-    public Uni<List<NATSNotam>> extractNotamsForFIRs(List<String> firs) {
+    public Uni<List<ExtractionResult>> extractNotamsForFIRs(List<String> firs) {
         if (firs.size() > 40) {
             return Uni.createFrom().failure(new IllegalArgumentException("A maximum of 40 FIRs can be extracted at once."));
         }
         return runTask(() -> extract(firs, true));
     }
 
-    public Uni<List<NATSNotam>> extractNotamsForAerodromes(List<String> aerodromes) {
+    public Uni<List<ExtractionResult>> extractNotamsForAerodromes(List<String> aerodromes) {
         if (aerodromes.size() > 200) {
             return Uni.createFrom().failure(new IllegalArgumentException("A maximum of 200 airports can be extracted at once."));
         }
         return runTask(() -> extract(aerodromes, false));
     }
 
-    private List<NATSNotam> extract(List<String> icaos, boolean firExtraction) {
+    private List<ExtractionResult> extract(List<String> icaos, boolean firExtraction) {
         if (firExtraction) {
             natsInteractor.selectAreaBriefing();
         } else {
